@@ -289,6 +289,9 @@ function PitchLines() {
 
 /** A licence condition, not a courtesy (STE-53). */
 function Attribution({ world }: { world: World }) {
+  if (world.attribution.href === null) {
+    return <footer className={styles.attribution}>{world.attribution.name}</footer>
+  }
   return (
     <footer className={styles.attribution}>
       Projections by{' '}

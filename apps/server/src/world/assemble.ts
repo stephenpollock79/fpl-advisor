@@ -177,7 +177,8 @@ export type World = {
   priceForecastReadAt: string | null
   blanks: number
   doubles: number
-  attribution: { name: string; href: string }
+  /** `href` is null only for the showcase's sample figures, which have no source to link. */
+  attribution: { name: string; href: string | null }
   /**
    * **The week being advised on has already been played** (F6-UP-03, STE-65).
    * Not staleness and not a prompt: the advice is void, and the screen says so
@@ -217,6 +218,8 @@ export type WorldParts = {
   priceForecastReadAt?: string | null
   /** Which gameweek's picks the snapshot holds. Null on rows written before slice 7. */
   picksFrom?: number | null
+  /** The figures are the showcase's samples, so nobody else may be credited for them. */
+  sampleProjections?: boolean
   /** The clock, passed in so the check stays pure (ADR 0006's spirit). */
   nowMs?: number
 }
@@ -324,7 +327,9 @@ export function assembleWorld(parts: WorldParts): World {
     blanks,
     doubles,
     // A licence condition, not a courtesy.
-    attribution: { name: 'Fantasy Football IQ', href: 'https://fantasyfootballiq.app' },
+    attribution: parts.sampleProjections
+      ? { name: 'Sample projections', href: null }
+      : { name: 'Fantasy Football IQ', href: 'https://fantasyfootballiq.app' },
   }
 }
 

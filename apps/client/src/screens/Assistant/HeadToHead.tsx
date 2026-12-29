@@ -12,7 +12,7 @@
  */
 
 import { type PointerEvent, useRef, useState } from 'react'
-import type { WorldPlayer } from '../../api'
+import type { World, WorldPlayer } from '../../api'
 import avatar from '../../assets/gaffer-avatar.png'
 import { armbandNotes, formatCost, formatMoney, formatNet, formatRowValue, readingLine } from '../../calls/view'
 import { DifficultyBars, FixturePill } from '../Squad/parts'
@@ -28,6 +28,7 @@ type Picker = { outs: WorldPlayer[]; ins: WorldPlayer[]; onSwap: (side: 'out' | 
 export function HeadToHead({
   shown,
   gameweekId,
+  attribution,
   players,
   onDecide,
   picker,
@@ -35,6 +36,7 @@ export function HeadToHead({
 }: {
   shown: Shown
   gameweekId: number
+  attribution: World['attribution']
   /** The squad, for the armband table's rows (STE-151). */
   players: ReadonlyMap<number, WorldPlayer>
   onDecide: (state: 'selected' | 'rejected' | 'pending') => void
@@ -336,7 +338,7 @@ export function HeadToHead({
             <button className={styles.explainToggle} onClick={() => setExplained((v) => !v)} type="button">
               {explained ? 'Hide how this was calculated' : 'How this was calculated'}
             </button>
-            {explained ? <Explained shown={shown} gameweekId={gameweekId} /> : null}
+            {explained ? <Explained shown={shown} gameweekId={gameweekId} attribution={attribution} /> : null}
           </div>
         )}
 
@@ -545,7 +547,15 @@ function Fixtures({ player }: { player: WorldPlayer }) {
  * horizon totals, the net, any points hit and the k used. Every value is
  * published or already computed — nothing is calculated here.
  */
-function Explained({ shown, gameweekId }: { shown: Shown; gameweekId: number }) {
+function Explained({
+  shown,
+  gameweekId,
+  attribution,
+}: {
+  shown: Shown
+  gameweekId: number
+  attribution: World['attribution']
+}) {
   const b = shown.figures.breakdown
   const side = (label: string, name: string, s: typeof b.out) => (
     <div className={styles.explainSide}>
@@ -571,7 +581,9 @@ function Explained({ shown, gameweekId }: { shown: Shown; gameweekId: number }) 
         Net {formatNet(b.net)} · points hit {String(b.pointsHit)} · k {b.k.toFixed(1)} ({b.kLabel})
       </span>
       {b.byCeiling ? <span>Within the noise floor on projected points, so the ceiling tie-break chose this side.</span> : null}
-      <span>Projections from Fantasy Football IQ; availability from FPL.</span>
+      <span>
+        {attribution.href === null ? attribution.name : `Projections from ${attribution.name}`}; availability from FPL.
+      </span>
     </div>
   )
 }

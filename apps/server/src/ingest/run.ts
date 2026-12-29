@@ -10,9 +10,11 @@
  * this file touches a table with a user posture (ADR 0007).
  */
 
+import { loadEnv } from '../env.js'
 import { fetchProjections } from '../ffiq/feed.js'
 import { ensureShirtNumbers } from '../pl/shirt-numbers.js'
 import { fetchBootstrap, fetchFixtures } from '../fpl/feed.js'
+import { type SampleBootstrap, type SampleFixture, sampleProjections } from '../showcase/projections.js'
 import { referenceClient } from '../supabase.js'
 import { reportFixtureAnomalies, toFixtureRows } from './fixtures.js'
 import { gameweekToAdviseOn, toGameweekRows } from './gameweeks.js'
@@ -39,10 +41,13 @@ export type IngestResult = {
 export async function ingestWorld(log: (message: string) => void = console.warn): Promise<IngestResult> {
   const db = referenceClient()
 
-  const [bootstrap, fixturesPayload, ffiq] = await Promise.all([
-    fetchBootstrap<Parameters<typeof toGameweekRows>[0] & Parameters<typeof toClubRows>[0]>(),
-    fetchFixtures<Parameters<typeof toFixtureRows>[0]>(),
-    fetchProjections<Parameters<typeof toProjectionRows>[0]>(),
+  // An explicit switch and never a fallback: a feed that fails still fails.
+  const { showcase } = loadEnv()
+
+  const [bootstrap, fixturesPayload, published] = await Promise.all([
+    fetchBootstrap<Parameters<typeof toGameweekRows>[0] & Parameters<typeof toClubRows>[0] & SampleBootstrap>(),
+    fetchFixtures<Parameters<typeof toFixtureRows>[0] & SampleFixture[]>(),
+    showcase ? null : fetchProjections<Parameters<typeof toProjectionRows>[0]>(),
   ])
 
   const bootstrapRead = await recordRead(db, 'fpl_bootstrap')
@@ -50,6 +55,8 @@ export async function ingestWorld(log: (message: string) => void = console.warn)
 
   const gameweeks = toGameweekRows(bootstrap)
   const next = gameweekToAdviseOn(gameweeks)
+  const weeks = Array.from({ length: HORIZON }, (_, i) => next.id + i)
+  const ffiq = published ?? sampleProjections(bootstrap, fixturesPayload, weeks)
 
   await upsert(db, 'gameweek', gameweeks.map((g) => ({
     id: g.id,
@@ -117,7 +124,7 @@ export async function ingestWorld(log: (message: string) => void = console.warn)
     penalties_order: s.penaltiesOrder,
   })))
 
-  const horizon = new Set(Array.from({ length: HORIZON }, (_, i) => next.id + i))
+  const horizon = new Set(weeks)
   const fixtures = toFixtureRows(fixturesPayload).filter((f) => horizon.has(f.gameweek))
   await upsert(db, 'fixture', fixtures.map((f) => ({
     id: f.id,

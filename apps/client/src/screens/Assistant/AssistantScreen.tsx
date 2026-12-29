@@ -834,6 +834,7 @@ export function AssistantScreen({
             key={current.key}
             shown={current}
             gameweekId={world.gameweek.id}
+            attribution={world.attribution}
             players={players}
             onDecide={onDecide}
             picker={picker}

@@ -68,7 +68,7 @@ export async function loadWeek(user: AuthenticatedUser): Promise<WeekInputs | nu
   const horizon = Array.from({ length: HORIZON }, (_, i) => gameweek + i)
 
   const [players, clubs, fixtures, states, ...projectionsByWeek] = await Promise.all([
-    everyRow<Row>((from, to) => reference.from('player').select('id, club_id, position, surname').range(from, to)),
+    everyRow<Row>((from, to) => reference.from('player').select('id, club_id, position, surname, shirt_name').range(from, to)),
     everyRow<Row>((from, to) => reference.from('club').select('id, short_name').range(from, to)),
     everyRow<Row>((from, to) =>
       reference.from('fixture').select('gameweek, home_club, away_club, home_difficulty, away_difficulty').in('gameweek', horizon).range(from, to),
@@ -147,7 +147,10 @@ export async function loadWeek(user: AuthenticatedUser): Promise<WeekInputs | nu
 
     const num = (v: unknown) => (v === null || v === undefined ? null : Number(v))
     cards.set(id, {
-      name: p['surname'] as string,
+      // The shirt name, as every screen shows it: a sentence naming "Nascimento
+      // Rodrigues" on a card headed Thiago reads as a different player. Falls back
+      // for rows written before 2026-09-15.
+      name: (p['shirt_name'] as string | null) ?? (p['surname'] as string),
       club: clubName.get(clubId) ?? '',
       status,
       availability,

@@ -58,6 +58,7 @@ const SPEC: Spec[] = [
   { name: 'ANTHROPIC_MODEL_REASON', required: false, why: 'Overrides the pinned reasoning model. Absent means claude-sonnet-5.' },
   { name: 'ANTHROPIC_MODEL_PARSE', required: false, why: 'Overrides the pinned screenshot-reading model. Absent means claude-sonnet-5. Separate from the filter override since 2026-09-16: while both were Haiku they shared one, and a value set there would have silently swallowed the move to Sonnet.' },
   { name: 'MODEL_MODE', required: false, why: '`mock` forces the no-spend path (ADR 0008). Anything else is live.' },
+  { name: 'SHOWCASE', required: false, why: '`1` replaces the projections feed with sample figures, for screenshots. Refused anywhere but the dev database.' },
   { name: 'POSTHOG_KEY', required: false, why: 'Analytics.' },
   // Not required: absent means 8787, which is a working default rather than a
   // fault. Declared so /api/health can answer "what port is this on" without
@@ -73,7 +74,16 @@ export type Env = {
   port: number
   commit: string
   isProduction: boolean
+  /** Sample projections stand in for the feed, and every screen says so. */
+  showcase: boolean
 }
+
+/**
+ * The dev Supabase project — the only database sample figures may be written to.
+ * Not a secret; it is a public hostname. `scripts/projects.mjs` owns the value and
+ * a test holds the two together, because the server build cannot import a script.
+ */
+export const DEV_PROJECT_REF = 'wtzdzjvvefbcgxdfxqom'
 
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   const missing = SPEC.filter((s) => s.required && !source[s.name]?.trim())
@@ -108,6 +118,17 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     )
   }
 
+  // Sample figures overwrite the stored projections, and advice built on them
+  // looks entirely normal. So this names the one place they are allowed rather
+  // than the places they are not: a database nobody thought of is refused too.
+  const showcase = source['SHOWCASE']?.trim() === '1'
+  if (showcase && (source['NODE_ENV'] === 'production' || url !== `https://${DEV_PROJECT_REF}.supabase.co`)) {
+    throw new Error(
+      'Refusing to start: SHOWCASE=1 replaces real projections with sample figures, and is only\n' +
+        'allowed on a local server pointed at the dev Supabase project. Unset it.',
+    )
+  }
+
   return {
     supabaseUrl: url,
     supabaseAnonKey: source['SUPABASE_ANON_KEY'] as string,
@@ -116,6 +137,7 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     port: Number(source['PORT'] ?? 8787),
     commit: source['RAILWAY_GIT_COMMIT_SHA'] ?? 'dev',
     isProduction: source['NODE_ENV'] === 'production',
+    showcase,
   }
 }
 

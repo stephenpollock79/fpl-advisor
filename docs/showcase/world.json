@@ -1,0 +1,1422 @@
+{
+  "gameweek": {
+    "id": 18,
+    "name": "Gameweek 18",
+    "deadlineTime": "2026-12-29T18:00:00+00:00"
+  },
+  "snapshot": {
+    "id": "deb67752-9b7e-4279-ae2a-a4fb27dd8342",
+    "source": "fpl_deadline",
+    "capturedAt": "2026-12-29T04:01:12.044372+00:00",
+    "bankTenths": 3,
+    "freeTransfers": 2,
+    "chipsRemaining": {
+      "3xc": "spent",
+      "bboost": "spent",
+      "freehit": "available",
+      "wildcard": "spent"
+    },
+    "picksFrom": 17
+  },
+  "players": [
+    {
+      "playerId": 1,
+      "name": "Raya",
+      "shirtNumber": 1,
+      "clubId": 1,
+      "clubShortName": "ARS",
+      "position": "GKP",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 62,
+      "form": 2.2,
+      "selectedByPercent": 42.6,
+      "seasonPoints": 74,
+      "transfersIn": 2179043,
+      "transfersOut": 1822755,
+      "projectedPoints": 2.9,
+      "projections": [
+        2.9,
+        3,
+        2.5
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 10,
+          "opponentShortName": "FUL",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        2,
+        3
+      ],
+      "purchasePriceTenths": 61,
+      "sellingPriceTenths": 61,
+      "priceLikelihoodTonight": -1,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 115,
+      "name": "De Cuyper",
+      "shirtNumber": 29,
+      "clubId": 5,
+      "clubShortName": "BHA",
+      "position": "DEF",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 58,
+      "form": 6.5,
+      "selectedByPercent": 56.3,
+      "seasonPoints": 115,
+      "transfersIn": 6323473,
+      "transfersOut": 777377,
+      "projectedPoints": 4.9,
+      "projections": [
+        4.9,
+        6.5,
+        5.8
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 19,
+          "opponentShortName": "TOT",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        2,
+        3
+      ],
+      "purchasePriceTenths": 48,
+      "sellingPriceTenths": 53,
+      "priceLikelihoodTonight": 4,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 8,
+      "name": "Calafiori",
+      "shirtNumber": 33,
+      "clubId": 1,
+      "clubShortName": "ARS",
+      "position": "DEF",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 55,
+      "form": 1.2,
+      "selectedByPercent": 35.1,
+      "seasonPoints": 65,
+      "transfersIn": 2746625,
+      "transfersOut": 3090165,
+      "projectedPoints": 2.8,
+      "projections": [
+        2.8,
+        3,
+        2.3
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 10,
+          "opponentShortName": "FUL",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        2,
+        3
+      ],
+      "purchasePriceTenths": 55,
+      "sellingPriceTenths": 55,
+      "priceLikelihoodTonight": -3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 87,
+      "name": "Ajer",
+      "shirtNumber": 20,
+      "clubId": 4,
+      "clubShortName": "BRE",
+      "position": "DEF",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 48,
+      "form": 2.6,
+      "selectedByPercent": 8.1,
+      "seasonPoints": 75,
+      "transfersIn": 1062309,
+      "transfersOut": 580331,
+      "projectedPoints": 3.7,
+      "projections": [
+        3.7,
+        4.4,
+        2.6
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 7,
+          "opponentShortName": "COV",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        2,
+        5
+      ],
+      "purchasePriceTenths": 46,
+      "sellingPriceTenths": 47,
+      "priceLikelihoodTonight": 1,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 366,
+      "name": "Wirtz",
+      "shirtNumber": 7,
+      "clubId": 14,
+      "clubShortName": "LIV",
+      "position": "MID",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 81,
+      "form": 4.8,
+      "selectedByPercent": 35.2,
+      "seasonPoints": 89,
+      "transfersIn": 4238774,
+      "transfersOut": 1452309,
+      "projectedPoints": 4.6,
+      "projections": [
+        4.6,
+        5.8,
+        4.4
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 2,
+          "opponentShortName": "AVL",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        2,
+        3
+      ],
+      "purchasePriceTenths": 74,
+      "sellingPriceTenths": 77,
+      "priceLikelihoodTonight": -3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 124,
+      "name": "Groß",
+      "shirtNumber": 13,
+      "clubId": 5,
+      "clubShortName": "BHA",
+      "position": "MID",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 64,
+      "form": 4.8,
+      "selectedByPercent": 49.3,
+      "seasonPoints": 103,
+      "transfersIn": 5551244,
+      "transfersOut": 1509918,
+      "projectedPoints": 5.2,
+      "projections": [
+        5.2,
+        6.6,
+        5.6
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 19,
+          "opponentShortName": "TOT",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        2,
+        3
+      ],
+      "purchasePriceTenths": 56,
+      "sellingPriceTenths": 60,
+      "priceLikelihoodTonight": 3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 15,
+      "name": "Ødegaard",
+      "shirtNumber": 8,
+      "clubId": 1,
+      "clubShortName": "ARS",
+      "position": "MID",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 68,
+      "form": 4.7,
+      "selectedByPercent": 21.3,
+      "seasonPoints": 83,
+      "transfersIn": 3269593,
+      "transfersOut": 1995222,
+      "projectedPoints": 4.4,
+      "projections": [
+        4.4,
+        5.8,
+        4.8
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 10,
+          "opponentShortName": "FUL",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        2,
+        3
+      ],
+      "purchasePriceTenths": 66,
+      "sellingPriceTenths": 67,
+      "priceLikelihoodTonight": 4,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 40,
+      "name": "Rogers",
+      "shirtNumber": 17,
+      "clubId": 6,
+      "clubShortName": "CHE",
+      "position": "MID",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 81,
+      "form": 4.4,
+      "selectedByPercent": 43.5,
+      "seasonPoints": 81,
+      "transfersIn": 5256464,
+      "transfersOut": 3065145,
+      "projectedPoints": 4.6,
+      "projections": [
+        4.6,
+        5,
+        5.3
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 12,
+          "opponentShortName": "IPS",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        3,
+        2
+      ],
+      "purchasePriceTenths": 80,
+      "sellingPriceTenths": 80,
+      "priceLikelihoodTonight": 1,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 411,
+      "name": "Haaland",
+      "shirtNumber": 9,
+      "clubId": 15,
+      "clubShortName": "MCI",
+      "position": "FWD",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": true,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 159,
+      "form": 9,
+      "selectedByPercent": 79.2,
+      "seasonPoints": 126,
+      "transfersIn": 2303583,
+      "transfersOut": 1057038,
+      "projectedPoints": 7.3,
+      "projections": [
+        7.3,
+        9.8,
+        8.1
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 9,
+          "opponentShortName": "EVE",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        3,
+        4
+      ],
+      "purchasePriceTenths": 155,
+      "sellingPriceTenths": 157,
+      "priceLikelihoodTonight": 2,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 106,
+      "name": "Thiago",
+      "shirtNumber": 9,
+      "clubId": 4,
+      "clubShortName": "BRE",
+      "position": "FWD",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": true,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 79,
+      "form": 3.6,
+      "selectedByPercent": 12.7,
+      "seasonPoints": 48,
+      "transfersIn": 1462768,
+      "transfersOut": 1825372,
+      "projectedPoints": 3.2,
+      "projections": [
+        3.2,
+        4,
+        2.7
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 7,
+          "opponentShortName": "COV",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        2,
+        5
+      ],
+      "purchasePriceTenths": 77,
+      "sellingPriceTenths": 78,
+      "priceLikelihoodTonight": 3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 346,
+      "name": "Calvert-Lewin",
+      "shirtNumber": 9,
+      "clubId": 13,
+      "clubShortName": "LEE",
+      "position": "FWD",
+      "isStarter": true,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 65,
+      "form": 6,
+      "selectedByPercent": 30.5,
+      "seasonPoints": 85,
+      "transfersIn": 3928637,
+      "transfersOut": 3530532,
+      "projectedPoints": 5.2,
+      "projections": [
+        5.2,
+        6,
+        4.8
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 11,
+          "opponentShortName": "HUL",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        3,
+        4
+      ],
+      "purchasePriceTenths": 60,
+      "sellingPriceTenths": 62,
+      "priceLikelihoodTonight": 3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 109,
+      "name": "Verbruggen",
+      "shirtNumber": 1,
+      "clubId": 5,
+      "clubShortName": "BHA",
+      "position": "GKP",
+      "isStarter": false,
+      "benchOrder": 0,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 50,
+      "form": 6.3,
+      "selectedByPercent": 29.1,
+      "seasonPoints": 97,
+      "transfersIn": 2163853,
+      "transfersOut": 1177335,
+      "projectedPoints": 4.4,
+      "projections": [
+        4.4,
+        5.5,
+        5.1
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 19,
+          "opponentShortName": "TOT",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        2,
+        3
+      ],
+      "purchasePriceTenths": 45,
+      "sellingPriceTenths": 47,
+      "priceLikelihoodTonight": 2,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 330,
+      "name": "Bogle",
+      "shirtNumber": 2,
+      "clubId": 13,
+      "clubShortName": "LEE",
+      "position": "DEF",
+      "isStarter": false,
+      "benchOrder": 1,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 49,
+      "form": 3.6,
+      "selectedByPercent": 12.6,
+      "seasonPoints": 85,
+      "transfersIn": 1851798,
+      "transfersOut": 696106,
+      "projectedPoints": 4,
+      "projections": [
+        4,
+        4.7,
+        3.6
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 11,
+          "opponentShortName": "HUL",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        3,
+        4
+      ],
+      "purchasePriceTenths": 48,
+      "sellingPriceTenths": 48,
+      "priceLikelihoodTonight": 3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 60,
+      "name": "Hill",
+      "shirtNumber": 5,
+      "clubId": 3,
+      "clubShortName": "BOU",
+      "position": "DEF",
+      "isStarter": false,
+      "benchOrder": 2,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 60,
+      "form": 5,
+      "selectedByPercent": 13.6,
+      "seasonPoints": 86,
+      "transfersIn": 1667183,
+      "transfersOut": 300780,
+      "projectedPoints": 4.8,
+      "projections": [
+        4.8,
+        5.3,
+        3.6
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 8,
+          "opponentShortName": "CRY",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        3,
+        4
+      ],
+      "purchasePriceTenths": 57,
+      "sellingPriceTenths": 58,
+      "priceLikelihoodTonight": 2,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 68,
+      "name": "Tavernier",
+      "shirtNumber": 16,
+      "clubId": 3,
+      "clubShortName": "BOU",
+      "position": "MID",
+      "isStarter": false,
+      "benchOrder": 3,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 67,
+      "form": 3.3,
+      "selectedByPercent": 29,
+      "seasonPoints": 86,
+      "transfersIn": 5000266,
+      "transfersOut": 1983324,
+      "projectedPoints": 4.9,
+      "projections": [
+        4.9,
+        3.9,
+        3.9
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 8,
+          "opponentShortName": "CRY",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        3,
+        4
+      ],
+      "purchasePriceTenths": 69,
+      "sellingPriceTenths": 67,
+      "priceLikelihoodTonight": -2,
+      "priceLockedUntil": null
+    }
+  ],
+  "candidates": [
+    {
+      "playerId": 453,
+      "name": "Barnes",
+      "shirtNumber": 11,
+      "clubId": 17,
+      "clubShortName": "NEW",
+      "position": "MID",
+      "isStarter": false,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 67,
+      "form": 8.2,
+      "selectedByPercent": 28,
+      "seasonPoints": 100,
+      "transfersIn": 4162955,
+      "transfersOut": 1212374,
+      "projectedPoints": 7.7,
+      "projections": [
+        7.7,
+        5,
+        5.9
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 18,
+          "opponentShortName": "NFO",
+          "isHome": true,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        4,
+        3
+      ],
+      "purchasePriceTenths": null,
+      "sellingPriceTenths": null,
+      "priceLikelihoodTonight": 3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 156,
+      "name": "Neto",
+      "shirtNumber": 7,
+      "clubId": 6,
+      "clubShortName": "CHE",
+      "position": "MID",
+      "isStarter": false,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 66,
+      "form": 4.8,
+      "selectedByPercent": 6,
+      "seasonPoints": 75,
+      "transfersIn": 935870,
+      "transfersOut": 490843,
+      "projectedPoints": 4.3,
+      "projections": [
+        4.3,
+        4.8,
+        4.7
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 12,
+          "opponentShortName": "IPS",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        3,
+        2
+      ],
+      "purchasePriceTenths": null,
+      "sellingPriceTenths": null,
+      "priceLikelihoodTonight": 2,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 53,
+      "name": "Manzambi",
+      "shirtNumber": 44,
+      "clubId": 2,
+      "clubShortName": "AVL",
+      "position": "MID",
+      "isStarter": false,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 63,
+      "form": 6.6,
+      "selectedByPercent": 11.2,
+      "seasonPoints": 83,
+      "transfersIn": 1785096,
+      "transfersOut": 585252,
+      "projectedPoints": 4,
+      "projections": [
+        4,
+        5.1,
+        5
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 14,
+          "opponentShortName": "LIV",
+          "isHome": true,
+          "difficulty": 4
+        }
+      ],
+      "nextThree": [
+        4,
+        3,
+        3
+      ],
+      "purchasePriceTenths": null,
+      "sellingPriceTenths": null,
+      "priceLikelihoodTonight": 3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 368,
+      "name": "Szoboszlai",
+      "shirtNumber": 8,
+      "clubId": 14,
+      "clubShortName": "LIV",
+      "position": "MID",
+      "isStarter": false,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 69,
+      "form": 4.8,
+      "selectedByPercent": 16.1,
+      "seasonPoints": 67,
+      "transfersIn": 1732577,
+      "transfersOut": 4302092,
+      "projectedPoints": 3.9,
+      "projections": [
+        3.9,
+        5,
+        4.2
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 2,
+          "opponentShortName": "AVL",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        2,
+        3
+      ],
+      "purchasePriceTenths": null,
+      "sellingPriceTenths": null,
+      "priceLikelihoodTonight": -3,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 480,
+      "name": "Gibbs-White",
+      "shirtNumber": 10,
+      "clubId": 18,
+      "clubShortName": "NFO",
+      "position": "MID",
+      "isStarter": false,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": 100,
+      "nowCostTenths": 79,
+      "form": 3.4,
+      "selectedByPercent": 12.9,
+      "seasonPoints": 71,
+      "transfersIn": 2688453,
+      "transfersOut": 2392694,
+      "projectedPoints": 3.5,
+      "projections": [
+        3.5,
+        4.8,
+        3.7
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 17,
+          "opponentShortName": "NEW",
+          "isHome": false,
+          "difficulty": 3
+        }
+      ],
+      "nextThree": [
+        3,
+        2,
+        3
+      ],
+      "purchasePriceTenths": null,
+      "sellingPriceTenths": null,
+      "priceLikelihoodTonight": -2,
+      "priceLockedUntil": null
+    },
+    {
+      "playerId": 86,
+      "name": "Lewis-Potter",
+      "shirtNumber": 23,
+      "clubId": 4,
+      "clubShortName": "BRE",
+      "position": "MID",
+      "isStarter": false,
+      "benchOrder": null,
+      "isCaptain": false,
+      "isVice": false,
+      "status": "a",
+      "chanceOfPlayingNextRound": null,
+      "nowCostTenths": 57,
+      "form": 3.6,
+      "selectedByPercent": 4.9,
+      "seasonPoints": 76,
+      "transfersIn": 737326,
+      "transfersOut": 317202,
+      "projectedPoints": 4.2,
+      "projections": [
+        4.2,
+        4,
+        2.7
+      ],
+      "fixtures": [
+        {
+          "opponentClubId": 7,
+          "opponentShortName": "COV",
+          "isHome": false,
+          "difficulty": 2
+        }
+      ],
+      "nextThree": [
+        2,
+        2,
+        5
+      ],
+      "purchasePriceTenths": null,
+      "sellingPriceTenths": null,
+      "priceLikelihoodTonight": 2,
+      "priceLockedUntil": null
+    }
+  ],
+  "calls": [
+    {
+      "key": "transfer:out=366:in=453",
+      "category": "transfer",
+      "shape": "transfer",
+      "outPlayerId": 366,
+      "inPlayerId": 453,
+      "net": 3.14,
+      "isReading": false,
+      "readingReason": null,
+      "conviction": 61,
+      "band": "lean",
+      "k": 2,
+      "pointsHit": 0,
+      "costTenths": -10,
+      "isForced": false,
+      "watch": false,
+      "watchReason": null,
+      "reasoning": "Barnes is cheaper, in better form, and has an easier fixture, outscoring Wirtz on season points and expected returns this gameweek. Make the switch to Barnes.",
+      "reasoningSource": "model",
+      "breakdown": {
+        "k": 2,
+        "in": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 12.76,
+          "playerId": 453,
+          "projections": [
+            7.7,
+            5,
+            5.9
+          ]
+        },
+        "net": 3.14,
+        "out": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 9.62,
+          "playerId": 366,
+          "projections": [
+            4.6,
+            5.8,
+            4.4
+          ]
+        },
+        "kLabel": "transfer",
+        "weights": [
+          1,
+          0.6,
+          0.35
+        ],
+        "byCeiling": false,
+        "pointsHit": 0
+      },
+      "alternatives": {
+        "in": [
+          156,
+          53,
+          368,
+          480,
+          86
+        ],
+        "out": [
+          40,
+          15,
+          124
+        ]
+      },
+      "position": 0,
+      "diffTag": null,
+      "previousConviction": null
+    },
+    {
+      "key": "substitution:upgrade:out=8:in=60",
+      "category": "substitution",
+      "shape": "upgrade_swap",
+      "outPlayerId": 8,
+      "inPlayerId": 60,
+      "net": 2,
+      "isReading": false,
+      "readingReason": null,
+      "conviction": 80,
+      "band": "strong",
+      "k": 0.5,
+      "pointsHit": 0,
+      "costTenths": 0,
+      "isForced": false,
+      "watch": false,
+      "watchReason": null,
+      "reasoning": "Hill over Calafiori: 4.8 projected points this gameweek against 2.8, and ahead on form, season points and fewer transfers out.",
+      "reasoningSource": "template",
+      "breakdown": {
+        "k": 0.5,
+        "in": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 4.8,
+          "playerId": 60,
+          "projections": [
+            4.8
+          ]
+        },
+        "net": 2,
+        "out": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 2.8,
+          "playerId": 8,
+          "projections": [
+            2.8
+          ]
+        },
+        "kLabel": "substitution",
+        "weights": [
+          1
+        ],
+        "byCeiling": false,
+        "pointsHit": 0
+      },
+      "alternatives": null,
+      "position": 1,
+      "diffTag": null,
+      "previousConviction": null
+    },
+    {
+      "key": "substitution:upgrade:out=106:in=68",
+      "category": "substitution",
+      "shape": "upgrade_swap",
+      "outPlayerId": 106,
+      "inPlayerId": 68,
+      "net": 1.7,
+      "isReading": false,
+      "readingReason": null,
+      "conviction": 77,
+      "band": "lean",
+      "k": 0.5,
+      "pointsHit": 0,
+      "costTenths": 0,
+      "isForced": false,
+      "watch": false,
+      "watchReason": null,
+      "reasoning": "Tavernier's higher xPts this GW and season-long returns outweigh Thiago's slight form edge, with both at equal fitness and difficulty.",
+      "reasoningSource": "model",
+      "breakdown": {
+        "k": 0.5,
+        "in": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 4.9,
+          "playerId": 68,
+          "projections": [
+            4.9
+          ]
+        },
+        "net": 1.7,
+        "out": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 3.2,
+          "playerId": 106,
+          "projections": [
+            3.2
+          ]
+        },
+        "kLabel": "substitution",
+        "weights": [
+          1
+        ],
+        "byCeiling": false,
+        "pointsHit": 0
+      },
+      "alternatives": null,
+      "position": 2,
+      "diffTag": null,
+      "previousConviction": null
+    },
+    {
+      "key": "substitution:upgrade:out=1:in=109",
+      "category": "substitution",
+      "shape": "upgrade_swap",
+      "outPlayerId": 1,
+      "inPlayerId": 109,
+      "net": 1.5,
+      "isReading": false,
+      "readingReason": null,
+      "conviction": 75,
+      "band": "lean",
+      "k": 0.5,
+      "pointsHit": 0,
+      "costTenths": 0,
+      "isForced": false,
+      "watch": false,
+      "watchReason": null,
+      "reasoning": "Verbruggen's superior form, xPts and season total outweigh Raya's easier fixture, making him the better starter this week.",
+      "reasoningSource": "model",
+      "breakdown": {
+        "k": 0.5,
+        "in": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 4.4,
+          "playerId": 109,
+          "projections": [
+            4.4
+          ]
+        },
+        "net": 1.5,
+        "out": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 2.9,
+          "playerId": 1,
+          "projections": [
+            2.9
+          ]
+        },
+        "kLabel": "substitution",
+        "weights": [
+          1
+        ],
+        "byCeiling": false,
+        "pointsHit": 0
+      },
+      "alternatives": null,
+      "position": 3,
+      "diffTag": null,
+      "previousConviction": null
+    },
+    {
+      "key": "substitution:upgrade:out=87:in=330",
+      "category": "substitution",
+      "shape": "upgrade_swap",
+      "outPlayerId": 87,
+      "inPlayerId": 330,
+      "net": 0.3,
+      "isReading": false,
+      "readingReason": null,
+      "conviction": 38,
+      "band": "thin",
+      "k": 0.5,
+      "pointsHit": 0,
+      "costTenths": 0,
+      "isForced": false,
+      "watch": false,
+      "watchReason": null,
+      "reasoning": "Bogle outscores Ajer in form, xPts, season points and transfer momentum this week. Strength 38, thin.",
+      "reasoningSource": "model",
+      "breakdown": {
+        "k": 0.5,
+        "in": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 4,
+          "playerId": 330,
+          "projections": [
+            4
+          ]
+        },
+        "net": 0.3,
+        "out": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 3.7,
+          "playerId": 87,
+          "projections": [
+            3.7
+          ]
+        },
+        "kLabel": "substitution",
+        "weights": [
+          1
+        ],
+        "byCeiling": false,
+        "pointsHit": 0
+      },
+      "alternatives": null,
+      "position": 4,
+      "diffTag": null,
+      "previousConviction": null
+    },
+    {
+      "key": "captaincy:vice:from=106:to=346",
+      "category": "captaincy",
+      "shape": "armband",
+      "outPlayerId": 106,
+      "inPlayerId": 346,
+      "net": 2,
+      "isReading": false,
+      "readingReason": null,
+      "conviction": 80,
+      "band": "strong",
+      "k": 0.5,
+      "pointsHit": 0,
+      "costTenths": 0,
+      "isForced": false,
+      "watch": false,
+      "watchReason": null,
+      "reasoning": "Calvert-Lewin over Thiago: 5.2 projected points this gameweek against 3.2, and ahead on form, price and season points.",
+      "reasoningSource": "template",
+      "breakdown": {
+        "k": 0.5,
+        "in": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 5.2,
+          "playerId": 346,
+          "projections": [
+            5.2
+          ]
+        },
+        "net": 2,
+        "out": {
+          "gate": {
+            "eligible": true
+          },
+          "total": 3.2,
+          "playerId": 106,
+          "projections": [
+            3.2
+          ]
+        },
+        "kLabel": "captain/vice",
+        "armband": {
+          "rows": [
+            {
+              "because": null,
+              "playerId": 411,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 7.3,
+              "isCaptainPick": true
+            },
+            {
+              "because": null,
+              "playerId": 346,
+              "byCeiling": true,
+              "isVicePick": true,
+              "projection": 5.2,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 124,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 5.2,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 68,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4.9,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 115,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4.9,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 60,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4.8,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 40,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4.6,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 366,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4.6,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 15,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4.4,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 109,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4.4,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 330,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 4,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 87,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 3.7,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 106,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 3.2,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 1,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 2.9,
+              "isCaptainPick": false
+            },
+            {
+              "because": null,
+              "playerId": 8,
+              "byCeiling": false,
+              "isVicePick": false,
+              "projection": 2.8,
+              "isCaptainPick": false
+            }
+          ],
+          "viceId": 346,
+          "captainId": 411
+        },
+        "weights": [
+          1
+        ],
+        "byCeiling": true,
+        "pointsHit": 0
+      },
+      "alternatives": null,
+      "position": 5,
+      "diffTag": null,
+      "previousConviction": null
+    }
+  ],
+  "decisions": {
+    "captaincy:vice:from=106:to=346": "selected",
+    "substitution:upgrade:out=1:in=109": "selected",
+    "substitution:upgrade:out=106:in=68": "selected",
+    "substitution:upgrade:out=8:in=60": "selected",
+    "substitution:upgrade:out=87:in=330": "selected",
+    "transfer:out=366:in=453": "selected"
+  },
+  "lastRunAt": "2026-12-29T04:13:49.864+00:00",
+  "editorial": "Captain: Haaland. Vice: Calvert-Lewin. Swap Wirtz for Barnes, a transfer that strengthens the squad on its own merits. Calafiori to Hill is the strong substitution to start with, backed up by Thiago to Tavernier and Raya to Verbruggen. Ajer to Bogle is in the squad too, though it barely moves things.",
+  "priceForecastReadAt": "2026-12-29T04:12:53.018707+00:00",
+  "blanks": 0,
+  "doubles": 0,
+  "attribution": {
+    "name": "Sample projections",
+    "href": null
+  },
+  "feedsReachable": true,
+  "dataReadAt": "2026-12-29T04:12:53.149225+00:00",
+  "news": {
+    "flagged": [],
+    "since": "2026-12-29T04:13:49.864+00:00"
+  }
+}

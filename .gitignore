@@ -170,3 +170,6 @@ supabase/.branches/
 # here, so this rule needs no story about where the original is kept. Work on
 # them freely; just never commit one.
 *.tmp.md
+
+# Showcase captures and the saved dev sign-in they use (scripts/showcase)
+showcase-output/
