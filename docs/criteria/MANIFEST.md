@@ -1,6 +1,6 @@
 <!-- DERIVED FILE — DO NOT EDIT. Regenerate with extract-criteria.py. -->
 <!-- source: PRD - The FPL Advisor.md -->
-<!-- source-sha256: 1d7ee0d41426563f -->
+<!-- source-sha256: eec4e5100cfccd70 -->
 
 # Criteria files
 
@@ -20,4 +20,4 @@ Per-feature extracts of PRD section 3.2. A ticket cites a criterion by identifie
 | `F8.criteria.md` | F8 · Assistant Overview — the week in one read | 1664 | 39 |
 | `NFR.criteria.md` | Non-functional requirements | 796 | 0 |
 
-Full PRD for comparison: 25,498 words.
+Full PRD for comparison: 25,529 words.

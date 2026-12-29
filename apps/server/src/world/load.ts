@@ -15,6 +15,7 @@
  */
 
 import type { AuthenticatedUser } from '../auth/session.js'
+import { loadEnv } from '../env.js'
 import { referenceClient, userClient } from '../supabase.js'
 import { toGameweekRows, gameweekToAdviseOn } from '../ingest/gameweeks.js'
 import type { WorldCall, WorldParts } from './assemble.js'
@@ -180,6 +181,7 @@ export async function loadWorldParts(
       freeTransfers: snapshot['free_transfers'] as number,
       chipsRemaining: snapshot['chips_remaining'] as Record<string, string>,
     },
+    sampleProjections: loadEnv().showcase,
     picksFrom: (snapshot['picks_from'] as number | null) ?? null,
     squad,
     players: (playerRows ?? []).map((p: Row) => ({

@@ -311,7 +311,8 @@ export type World = {
     flagged: { playerId: number; fields: ('status' | 'news' | 'chance' | 'price')[]; nowExcluded: boolean }[]
     since: string | null
   }
-  attribution: { name: string; href: string }
+  /** `href` is null only for the showcase's sample figures, which have no source to link. */
+  attribution: { name: string; href: string | null }
 }
 
 /** One step of a run, as the server reports it (F6-AC-17, F6-AC-18). */
