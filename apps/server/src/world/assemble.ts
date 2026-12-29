@@ -20,7 +20,7 @@
 
 import { type Band, type CallIdentity, type FplStatus, availabilityOf, sellingPriceTenths } from '@fpl/engine'
 import { identityOf } from '../calls/identity.js'
-import { checkGameweek } from '../gameweek/guard.js'
+import { checkGameweek, gameweeksCovered } from '../gameweek/guard.js'
 import { type Recomputed, type SideNow, type StoredFigure, recomputeCall } from '../refresh/recompute.js'
 import type { FixtureRow } from '../ingest/fixtures.js'
 import type { GameweekRow } from '../ingest/gameweeks.js'
@@ -184,7 +184,13 @@ export type World = {
    * Not staleness and not a prompt: the advice is void, and the screen says so
    * with no way to dismiss it. Absent when the week is fine.
    */
-  gameweekStop?: { reason: 'deadline_passed' | 'projections_disagree'; gameweek: number; deadline: string }
+  gameweekStop?: { reason: 'deadline_passed' | 'projections_disagree' | 'no_projections'; gameweek: number; deadline: string }
+  /**
+   * Nobody has a projected figure for this gameweek (STE-200), so every
+   * `projectedPoints` here is meaningless and no screen may print one. Separate
+   * from the stop because a passed deadline can be the reason given for both.
+   */
+  projectionsMissing?: true
   /**
    * Whether the feeds answered on this open (F6-UP-02). False is not an error:
    * the squad, the prices and the decisions are on file and still true, and only
@@ -208,6 +214,8 @@ export type WorldParts = {
   clubs: ClubRow[]
   fixtures: FixtureRow[]
   projections: ProjectionRow[]
+  /** The reads whose projection rows are current (`currentProjectionReads`). */
+  projectionReads: readonly string[]
   states: PlayerStateRow[]
   calls?: WorldCall[]
   decisions?: { callKey: string; state: DecisionState }[]
@@ -298,6 +306,9 @@ export function assembleWorld(parts: WorldParts): World {
     .filter((p): p is PlayerRow => p !== undefined)
     .map((p) => view(p, null))
 
+  const covered = gameweeksCovered(parts.projections, [...inSquad], parts.projectionReads)
+  const projectionsMissing = !covered.includes(parts.gameweek.id)
+
   return {
     gameweek: {
       id: parts.gameweek.id,
@@ -311,10 +322,14 @@ export function assembleWorld(parts: WorldParts): World {
     // re-derived from the read this world was built on, for nothing — it is
     // arithmetic over published inputs, and no model is involved. Nothing is
     // added, dropped or decided here, so this is not a refresh.
-    calls: refreshedCalls([...(parts.calls ?? [])].sort((a, b) => a.position - b.position), [
-      ...players,
-      ...candidates,
-    ]),
+    // With no projections there is nothing to re-derive them from but zeros, so
+    // none are issued. They stay on file and return when the figures do.
+    calls: projectionsMissing
+      ? []
+      : refreshedCalls([...(parts.calls ?? [])].sort((a, b) => a.position - b.position), [
+          ...players,
+          ...candidates,
+        ]),
     decisions: Object.fromEntries((parts.decisions ?? []).map((d) => [d.callKey, d.state])),
     lastRunAt: parts.lastRunAt ?? null,
     editorial: parts.editorial ?? null,
@@ -323,7 +338,8 @@ export function assembleWorld(parts: WorldParts): World {
     // The check existed from the day this slice landed and nothing called it,
     // so the failure it was written for — confident advice about a week already
     // played, with nothing on screen looking wrong — was still uncaught.
-    ...stopFor(parts),
+    ...stopFor(parts, covered),
+    ...(projectionsMissing ? { projectionsMissing: true as const } : {}),
     blanks,
     doubles,
     // A licence condition, not a courtesy.
@@ -522,13 +538,10 @@ function safeRecompute(call: StoredFigure, sides: Map<number, SideNow>): Recompu
 /**
  * Is the gameweek this world advises on still ahead of us?
  *
- * `projectionsCover` is the set of gameweeks the loaded projections actually
- * carry rows for. A file that does not cover the week being advised on is two
- * sources contradicting each other rather than one being old, and that is worth
- * stopping for — but an empty set is *unknown*, and unknown stops nothing.
+ * A file that covers other weeks and not this one is two sources contradicting
+ * each other; a file that covers none is no projections. Both stop the week.
  */
-function stopFor(parts: WorldParts): { gameweekStop?: World['gameweekStop'] } {
-  const covered = [...new Set(parts.projections.map((p) => p.gameweek))]
+function stopFor(parts: WorldParts, covered: readonly number[]): { gameweekStop?: World['gameweekStop'] } {
   const verdict = checkGameweek({
     gameweek: parts.gameweek.id,
     deadlineTime: parts.gameweek.deadlineTime,

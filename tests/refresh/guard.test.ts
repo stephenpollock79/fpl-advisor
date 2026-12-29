@@ -8,6 +8,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { checkGameweek } from '../../apps/server/src/gameweek/guard.js'
+import { upToLastComplete } from '../../apps/server/src/world/reads.js'
 
 const AT = (iso: string) => Date.parse(iso)
 
@@ -52,14 +53,16 @@ describe('F6-UP-03, F6-AC-15 · the gameweek is a stop, never a prompt', () => {
     expect(verdict).toEqual({ ok: false, reason: 'projections_disagree', gameweek: 5, covered: [6, 7, 8] })
   })
 
-  it('a projections file that claims no coverage proves nothing, and must not stop the app', () => {
+  it('a projections file carrying nothing is no projections, never a week of zeros', () => {
+    // Read as "unknown" until 2026-12-29, when the feed dropped its figures and
+    // the app scored every player 0.0 without a word (STE-200).
     const verdict = checkGameweek({
       gameweek: 5,
       deadlineTime: '2026-09-18T17:30:00Z',
       projectionsCover: [],
       nowMs: AT('2026-09-14T15:00:00Z'),
     })
-    expect(verdict).toEqual({ ok: true })
+    expect(verdict).toEqual({ ok: false, reason: 'no_projections', gameweek: 5 })
   })
 
   it('an unparseable deadline never silently passes the week as fine', () => {
@@ -121,5 +124,21 @@ describe('F6-RS-10, F6-UP-04 · what the model is never asked, and what is delib
 
     expect(during.ok).toBe(true)
     expect(after.ok).toBe(false)
+  })
+})
+
+describe('which projection reads are current', () => {
+  const read = (id: string, succeeded: boolean) => ({ id, succeeded })
+
+  it('the last complete one, and nothing older', () => {
+    expect(upToLastComplete([read('new', true), read('old', true)])).toEqual(['new'])
+  })
+
+  it('and any started since, whose rows may be half written', () => {
+    expect(upToLastComplete([read('running', false), read('last', true), read('old', true)])).toEqual(['running', 'last'])
+  })
+
+  it('before any has completed, whatever has started', () => {
+    expect(upToLastComplete([read('first', false)])).toEqual(['first'])
   })
 })

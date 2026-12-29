@@ -30,6 +30,30 @@ export async function latestReadId(source: 'fpl_bootstrap' | 'ffiq'): Promise<st
   return (await latestRead(source))?.id ?? null
 }
 
+/**
+ * The projection reads whose rows count as current: the last complete one, and
+ * any started since.
+ *
+ * The later ones are there because ingestion overwrites rows in place. While one
+ * is running, or after one that failed halfway, some rows already carry its id.
+ */
+export async function currentProjectionReads(): Promise<string[]> {
+  const { data, error } = await referenceClient()
+    .from('feed_read')
+    .select('id, succeeded')
+    .eq('source', 'ffiq')
+    .order('fetched_at', { ascending: false })
+    .limit(50)
+  if (error) throw new Error(`could not find the current ffiq reads: ${error.message}`)
+  return upToLastComplete((data as { id: string; succeeded: boolean }[] | null) ?? [])
+}
+
+/** Newest first in, and everything down to the first complete read out. */
+export function upToLastComplete(reads: readonly { id: string; succeeded: boolean }[]): string[] {
+  const complete = reads.findIndex((r) => r.succeeded)
+  return (complete === -1 ? reads : reads.slice(0, complete + 1)).map((r) => r.id)
+}
+
 const PAGE = 1000
 
 type Page = PromiseLike<{ data: unknown; error: { message: string } | null }>

@@ -298,7 +298,9 @@ export type World = {
    * and never a prompt: a refresh can be declined, this cannot, because there is
    * nothing to weigh. Absent when the week is fine.
    */
-  gameweekStop?: { reason: 'deadline_passed' | 'projections_disagree'; gameweek: number; deadline: string }
+  gameweekStop?: { reason: 'deadline_passed' | 'projections_disagree' | 'no_projections'; gameweek: number; deadline: string }
+  /** Nobody has a projected figure for this gameweek, so no `projectedPoints` may be printed. */
+  projectionsMissing?: true
   feedsReachable?: boolean
   /** When the data on screen was read. What the amber strip timestamps. */
   dataReadAt?: string | null

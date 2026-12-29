@@ -28,7 +28,7 @@ const GROUPS = [
 
 
 
-export function StatTable({ players }: { players: WorldPlayer[] }) {
+export function StatTable({ players, noProjections = false }: { players: WorldPlayer[]; noProjections?: boolean | undefined }) {
   // A table that scrolls both ways at once drifts diagonally under the thumb.
   const scroller = useRef<HTMLDivElement>(null)
   useAxisLock(scroller)
@@ -86,8 +86,8 @@ export function StatTable({ players }: { players: WorldPlayer[] }) {
                       <td className={`${styles.mono} ${bandClass(bandOf(p.form, BANDS.form))}`}>
                         {p.form?.toFixed(1) ?? '—'}
                       </td>
-                      <td className={`${styles.mono} ${styles.xpts} ${bandClass(bandOf(p.projectedPoints, BANDS.projected))}`}>
-                        {p.projectedPoints.toFixed(1)}
+                      <td className={`${styles.mono} ${styles.xpts} ${bandClass(noProjections ? null : bandOf(p.projectedPoints, BANDS.projected))}`}>
+                        {noProjections ? '—' : p.projectedPoints.toFixed(1)}
                       </td>
                       <td>
                         <FixturePill fixtures={p.fixtures} />

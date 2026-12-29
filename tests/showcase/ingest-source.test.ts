@@ -6,7 +6,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const state = vi.hoisted(() => ({ showcase: false, written: [] as Record<string, unknown>[] }))
+const state = vi.hoisted(() => ({ showcase: false, written: [] as Record<string, unknown>[], order: [] as string[], refuse: false }))
 const fetchProjections = vi.hoisted(() => vi.fn())
 
 vi.mock('../../apps/server/src/env.js', () => ({ loadEnv: () => ({ showcase: state.showcase }) }))
@@ -31,8 +31,18 @@ vi.mock('../../apps/server/src/supabase.js', () => ({
   referenceClient: () => ({
     from: (table: string) => ({
       insert: () => ({ select: () => ({ single: async () => ({ data: { id: 'read' }, error: null }) }) }),
+      update: () => ({
+        eq: async () => {
+          if (table === 'feed_read') state.order.push('read marked complete')
+          return { error: null }
+        },
+      }),
       upsert: async (rows: Record<string, unknown>[]) => {
-        if (table === 'projection') state.written.push(...rows)
+        if (table === 'projection') {
+          if (state.refuse) return { error: { message: 'refused' } }
+          state.written.push(...rows)
+          state.order.push('projections written')
+        }
         return { error: null }
       },
     }),
@@ -45,6 +55,8 @@ const thisWeek = () => state.written.find((r) => r['gameweek'] === 18)?.['projec
 beforeEach(() => {
   state.showcase = false
   state.written = []
+  state.order = []
+  state.refuse = false
   fetchProjections.mockReset().mockResolvedValue({ players: [{ fpl_id: 7, gws: [{ gw: 18, proj: 99 }] }] })
 })
 
@@ -66,5 +78,30 @@ describe('where projections are read from', () => {
     fetchProjections.mockRejectedValue(new Error('feed down'))
     await expect(ingestWorld(() => {})).rejects.toThrow('feed down')
     expect(state.written).toEqual([])
+  })
+})
+
+/**
+ * Which rows are current is decided by the last *complete* read, so a read must
+ * not claim to be complete before its figures are in. Otherwise a half-finished
+ * ingest makes a good week look like one with no projections.
+ */
+describe('when a projections read counts as complete', () => {
+  it('only after its figures are written', async () => {
+    await ingestWorld(() => {})
+    expect(state.order).toEqual(['projections written', 'read marked complete'])
+  })
+
+  it('never, when writing them fails', async () => {
+    state.refuse = true
+    await expect(ingestWorld(() => {})).rejects.toThrow('refused')
+    expect(state.order).toEqual([])
+  })
+
+  it('and a file that carries no figures is still a complete read', async () => {
+    fetchProjections.mockResolvedValue({ players: [{ fpl_id: 7 }] })
+    await ingestWorld(() => {})
+    expect(state.written).toEqual([])
+    expect(state.order).toEqual(['read marked complete'])
   })
 })

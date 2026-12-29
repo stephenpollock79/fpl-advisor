@@ -407,12 +407,16 @@ blanks and doubles cannot be observed live early in a season, so the first real 
 itself rather than pass silently.
 
 **`projection`** — `gameweek`, `player_id`, `projected_points`, `feed_read_id`. One row per player
-per gameweek. There is no fixture dimension, by design.
+per gameweek. There is no fixture dimension, by design. **Rows are overwritten, never deleted**, so
+only those written by the last complete `ffiq` read, or one started since, are current. When the
+squad has none for the week being advised on, that is *no projections* and never a week of zeros:
+the screens show dashes, no calls are issued and a run is refused before any model call (STE-200).
 
 **`feed_read`** — `id`, `source` (`fpl_bootstrap` / `fpl_fixtures` / `ffiq`), `fetched_at`,
 `succeeded`, `raw` (`jsonb`). The raw payload is kept because F6-UP-02 works from the last read and
 has to state how old it is. **`raw` is storage, never prompt input** — sending `bootstrap-static` to
-a model costs about $2 against a ~$0.07 budget (ADR 0009).
+a model costs about $2 against a ~$0.07 budget (ADR 0009). An `ffiq` read is marked
+`succeeded` only once its figures are written.
 
 **`player_state`** — `feed_read_id`, `player_id`, `status`, `news`, `news_added`,
 `chance_of_playing_next_round`, `now_cost_tenths`. One set per read, **for every player FPL tracks —

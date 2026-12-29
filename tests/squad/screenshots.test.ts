@@ -361,6 +361,7 @@ describe('F2-AC-04 · an uploaded squad is not thrown away on the next open', ()
     clubs: [],
     fixtures: [],
     projections: [],
+    projectionReads: [],
     states: [],
   })
 

@@ -115,6 +115,35 @@ const SHAPE_TITLE: Record<WorldCall['shape'], string> = {
 }
 
 
+/** What the stop card says. Each reason asks something different of the manager, so none share wording. */
+function stopWording(stop: NonNullable<World['gameweekStop']>): { head: string; title: string; body: string; next: string } {
+  const week = `Gameweek ${String(stop.gameweek)}`
+  const rollover = 'Reopen the app once the new gameweek is live and it will work the week out again.'
+  switch (stop.reason) {
+    case 'deadline_passed':
+      return {
+        head: 'Advice out of date',
+        title: `${week} has already started.`,
+        body: 'Everything below was worked out for a week you can no longer change, so none of it is advice any more.',
+        next: rollover,
+      }
+    case 'projections_disagree':
+      return {
+        head: 'Advice out of date',
+        title: `${week} is not covered by the projections.`,
+        body: 'The two data sources disagree about which week this is, so nothing here can be trusted.',
+        next: rollover,
+      }
+    case 'no_projections':
+      return {
+        head: 'No projections',
+        title: `There are no projected points for ${week}.`,
+        body: 'Every call is worked out from them, so there are no calls. This is not the same as nothing worth changing.',
+        next: 'The app looks for them again each time you open it.',
+      }
+  }
+}
+
 /**
  * What a failure says when the server did not say anything — the connection
  * dropped, or the run predates STE-187. *Try again* is honest only where there
@@ -464,6 +493,10 @@ export function AssistantScreen({
   })
 
   const noRunYet = world.calls.length === 0 && world.lastRunAt === null
+  // Nothing was weighed, so no tab may read *Clear*, which says it was.
+  const nothingWeighed = noRunYet || world.projectionsMissing === true
+  // A run needs both sources; the server refuses one without them.
+  const cannotRun = world.feedsReachable === false || world.projectionsMissing === true
 
   /**
    * **Two routes arrive here already meaning to run**: the team link finishing
@@ -488,12 +521,14 @@ export function AssistantScreen({
      * lost, and the whole reason the count comes back from the upload.
      */
     if (decisionsCleared > 0) {
-      setDropped(
+      const cleared =
         decisionsCleared === 1
-          ? 'Your updated squad is the current one, so the call you had already decided has been cleared. The advice below is for this squad.'
-          : `Your updated squad is the current one, so the ${String(decisionsCleared)} calls you had already decided have been cleared. The advice below is for this squad.`,
-      )
+          ? 'Your updated squad is the current one, so the call you had already decided has been cleared.'
+          : `Your updated squad is the current one, so the ${String(decisionsCleared)} calls you had already decided have been cleared.`
+      setDropped(world.projectionsMissing ? cleared : `${cleared} The advice below is for this squad.`)
     }
+    // The stop card already says why there are no calls.
+    if (world.projectionsMissing) return
     void onRefresh()
   }, [startRun])
 
@@ -530,6 +565,7 @@ export function AssistantScreen({
    * meantime.
    */
   const refreshScope = 'everything'
+  const stop = world.gameweekStop ? stopWording(world.gameweekStop) : null
 
   return (
     <main className={styles.screen}>
@@ -553,7 +589,7 @@ export function AssistantScreen({
         <NewsToken
           flagged={week.flagged}
           since={world.news?.since ?? null}
-          disabled={running || world.feedsReachable === false}
+          disabled={running || cannotRun}
           onRefreshAll={() => {
             // Always every scope: new team news is squad-wide, and a scoped run
             // must never half-clear the token (F8-AC-16, F6-AC-09).
@@ -562,9 +598,9 @@ export function AssistantScreen({
           }}
         />
         <button
-          className={running ? `${styles.refresh} ${styles.refreshOff}` : styles.refresh}
+          className={running || cannotRun ? `${styles.refresh} ${styles.refreshOff}` : styles.refresh}
           onClick={() => setAsking(true)}
-          disabled={running || noRunYet || world.feedsReachable === false}
+          disabled={running || noRunYet || cannotRun}
           aria-label={`Refresh ${refreshScope}`}
           data-testid="refresh"
           type="button"
@@ -597,7 +633,7 @@ export function AssistantScreen({
           type="button"
         >
           <span>Overview</span>
-          <span className={styles.tabMeta}>{noRunYet ? '—' : week.live.length === 0 ? 'Clear' : String(week.live.length)}</span>
+          <span className={styles.tabMeta}>{nothingWeighed ? '—' : week.live.length === 0 ? 'Clear' : String(week.live.length)}</span>
         </button>
         {TABS.map((t) => {
           // *Clear* covers a tab with nothing in it and a tab holding only keep
@@ -606,7 +642,7 @@ export function AssistantScreen({
           // (F4-AC-03).
           const decidable = inCategory(t.category).filter((s) => s.figures.reading === 'call').length
           const left = outstandingIn(t.category).length
-          const meta = noRunYet ? '—' : decidable === 0 ? 'Clear' : left === 0 ? 'Done' : String(left)
+          const meta = nothingWeighed ? '—' : decidable === 0 ? 'Clear' : left === 0 ? 'Done' : String(left)
           return (
             <button
               key={t.category}
@@ -734,22 +770,15 @@ export function AssistantScreen({
             calls rather than sitting over them. Putting the two in the same
             dismissible sheet teaches the manager to click past a broken state
             the same way as a routine one. */}
-        {world.gameweekStop ? (
+        {stop ? (
           <div className={styles.stop} data-testid="gameweek-stop">
-            <div className={styles.stopHead}>Advice out of date</div>
+            <div className={styles.stopHead}>{stop.head}</div>
             <div className={styles.stopBody}>
               <p>
-                <strong>
-                  Gameweek {world.gameweekStop.gameweek}
-                  {world.gameweekStop.reason === 'deadline_passed' ? ' has already started.' : ' is not covered by the projections.'}
-                </strong>
+                <strong>{stop.title}</strong>
               </p>
-              <p>
-                {world.gameweekStop.reason === 'deadline_passed'
-                  ? 'Everything below was worked out for a week you can no longer change, so none of it is advice any more.'
-                  : 'The two data sources disagree about which week this is, so nothing here can be trusted.'}
-              </p>
-              <p className={styles.stopMeta}>Reopen the app once the new gameweek is live and it will work the week out again.</p>
+              <p>{stop.body}</p>
+              <p className={styles.stopMeta}>{stop.next}</p>
             </div>
           </div>
         ) : running ? (

@@ -25,6 +25,7 @@ const parts = (picksFrom: number | null = 4): WorldParts => ({
   clubs: [],
   fixtures: [],
   projections: [],
+  projectionReads: ['r'],
   states: [],
 })
 
@@ -280,8 +281,19 @@ describe('F6-UP-03 · the clean slate is the gameweek key, and it must stay ther
 
 describe('F6-UP-03 · advice about a week already played is stopped, not shown', () => {
   const assembled = async (over: Partial<WorldParts>) => {
-    const { get } = harness({ loadParts: async () => ({ ...parts(), ...over }) })
-    return (await (await get()).json()) as { gameweekStop?: { reason: string; gameweek: number } }
+    const { get } = harness({ loadParts: async () => ({ ...parts(), ...squadOfOne, ...over }) })
+    return (await (await get()).json()) as {
+      gameweekStop?: { reason: string; gameweek: number }
+      projectionsMissing?: boolean
+      calls: unknown[]
+    }
+  }
+
+  // Coverage is asked of the squad, so there has to be one.
+  const squadOfOne: Partial<WorldParts> = {
+    squad: [{ playerId: 1, isStarter: true, benchOrder: null, isCaptain: true, isVice: false }],
+    players: [{ id: 1, clubId: 1, position: 'MID', firstName: 'A', surname: 'One', shirtName: 'One', shirtNumber: 7 }],
+    clubs: [{ id: 1, name: 'Arsenal', shortName: 'ARS' }],
   }
 
   const gw = (id: number, deadline: string) => ({
@@ -327,13 +339,51 @@ describe('F6-UP-03 · advice about a week already played is stopped, not shown',
     expect(world.gameweekStop?.reason).toBe('projections_disagree')
   })
 
-  it('F6-UP-03: a world with no projections at all proves nothing, and must not stop the app', async () => {
+  const ahead = { gameweek: gw(5, '2026-09-18T17:30:00Z'), nowMs: Date.parse('2026-09-14T15:00:00Z') }
+  const onFile = [{ key: 'k', position: 0 }] as unknown as NonNullable<WorldParts['calls']>
+
+  it('no projections at all stops the week, says so, and issues no calls', async () => {
+    const world = await assembled({ ...ahead, projections: [], calls: onFile })
+
+    expect(world.gameweekStop?.reason).toBe('no_projections')
+    expect(world.projectionsMissing).toBe(true)
+    // A stored call would otherwise be re-scored on a squad of zeros.
+    expect(world.calls).toEqual([])
+  })
+
+  it('figures left over from an older file do not count as projections', async () => {
+    // Ingestion overwrites rows and never deletes them, so a file that carries
+    // nothing leaves last week's file's figures for this week in the table.
     const world = await assembled({
-      gameweek: gw(5, '2026-09-18T17:30:00Z'),
-      projections: [],
-      nowMs: Date.parse('2026-09-14T15:00:00Z'),
+      ...ahead,
+      projections: [{ gameweek: 5, playerId: 1, projectedPoints: 5, feedReadId: 'an-older-read' }],
     })
 
-    expect(world.gameweekStop).toBeUndefined()
+    expect(world.gameweekStop?.reason).toBe('no_projections')
+  })
+
+  it('figures for other players do not count as projections for this squad', async () => {
+    const world = await assembled({
+      ...ahead,
+      projections: [{ gameweek: 5, playerId: 999, projectedPoints: 5, feedReadId: 'r' }],
+    })
+
+    expect(world.gameweekStop?.reason).toBe('no_projections')
+  })
+
+  it('a passed deadline with no projections still marks the figures missing', async () => {
+    const world = await assembled({ ...ahead, projections: [], nowMs: Date.parse('2026-09-19T15:00:00Z') })
+
+    expect(world.gameweekStop?.reason).toBe('deadline_passed')
+    expect(world.projectionsMissing).toBe(true)
+  })
+
+  it('a covered week marks nothing missing', async () => {
+    const world = await assembled({
+      ...ahead,
+      projections: [{ gameweek: 5, playerId: 1, projectedPoints: 5, feedReadId: 'r' }],
+    })
+
+    expect(world.projectionsMissing).toBeUndefined()
   })
 })

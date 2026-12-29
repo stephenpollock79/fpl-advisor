@@ -163,6 +163,11 @@ describe('projections come from FFIQ, and only the number', () => {
     // attached to anything, and inventing a row would break the foreign key.
     expect(toProjectionRows({ players: [{ ...saka, fpl_id: null }] }, 'feed-read-1')).toEqual([])
   })
+
+  it('a week listed without a figure is no projection, not a zero', () => {
+    const blank = [{ gw: 4 }, { gw: 5, proj: null }]
+    expect(toProjectionRows({ players: [{ ...saka, gws: blank }] }, 'feed-read-1')).toEqual([])
+  })
 })
 
 describe('F1-AC-01 · which gameweek the squad is read from', () => {

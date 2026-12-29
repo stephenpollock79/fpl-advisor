@@ -20,11 +20,32 @@ export type GameweekGuard =
   | { ok: true }
   | { ok: false; reason: 'deadline_passed'; gameweek: number; deadline: string }
   | { ok: false; reason: 'projections_disagree'; gameweek: number; covered: readonly number[] }
+  | { ok: false; reason: 'no_projections'; gameweek: number }
+
+/**
+ * Which gameweeks the squad has projected points for, from the current file.
+ *
+ * **Only rows the current file wrote count.** Ingestion overwrites rows and
+ * never deletes them, so a file that carries no figures leaves an older file's
+ * behind, and those would pass for this week's.
+ *
+ * **And only the squad's.** A file covering other players and none of his would
+ * still score his whole squad at zero.
+ */
+export function gameweeksCovered(
+  rows: readonly { gameweek: number; playerId: number; feedReadId: string }[],
+  squad: readonly number[],
+  currentReads: readonly string[],
+): number[] {
+  const mine = new Set(squad)
+  const current = new Set(currentReads)
+  return [...new Set(rows.filter((r) => mine.has(r.playerId) && current.has(r.feedReadId)).map((r) => r.gameweek))]
+}
 
 export function checkGameweek(input: {
   gameweek: number
   deadlineTime: string
-  /** Which gameweeks the projections file states it covers. Empty means unknown. */
+  /** Which gameweeks the projections cover, from `gameweeksCovered`. Empty means none. */
   projectionsCover: readonly number[]
   nowMs: number
 }): GameweekGuard {
@@ -35,9 +56,13 @@ export function checkGameweek(input: {
 
   // The cheaper second form, and a genuinely independent one: the projections
   // file states which gameweeks it covers, so a disagreement means the two data
-  // sources contradict each other rather than merely being old. Unknown coverage
-  // is not a disagreement — an absent claim proves nothing either way.
-  if (input.projectionsCover.length > 0 && !input.projectionsCover.includes(input.gameweek)) {
+  // sources contradict each other rather than merely being old. Covering nothing
+  // is its own reason: until STE-200 it was read as *unknown* and let through,
+  // and the app advised on a squad of zeros.
+  if (input.projectionsCover.length === 0) {
+    return { ok: false, reason: 'no_projections', gameweek: input.gameweek }
+  }
+  if (!input.projectionsCover.includes(input.gameweek)) {
     return {
       ok: false,
       reason: 'projections_disagree',
