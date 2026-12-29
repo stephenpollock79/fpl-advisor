@@ -66,6 +66,8 @@ export type WeekInputs = {
   squadSource: 'deadline' | 'screenshot'
   plan: PlanInput
   cards: Map<number, CardInfo>
+  /** No current projections for this gameweek, so there is nothing to advise on. */
+  projectionsMissing: boolean
 }
 
 /** What the last successful run saw, and what the feeds say now. */
@@ -338,6 +340,17 @@ export function runRoutes(deps: RunDeps) {
         const week = await deps.loadWeek(user)
         if (!week) {
           await send('error', { reason: 'no_squad' })
+          return
+        }
+
+        // Before the diff and before the model: every figure would be a zero,
+        // and a run would spend money explaining them (STE-200).
+        if (week.projectionsMissing) {
+          await send('error', {
+            reason: 'no_projections',
+            message: `There are no projected points for Gameweek ${String(week.gameweek)}, so there are no calls to work out. Nothing has changed.`,
+            retryable: false,
+          })
           return
         }
 

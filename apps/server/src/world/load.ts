@@ -19,7 +19,7 @@ import { loadEnv } from '../env.js'
 import { referenceClient, userClient } from '../supabase.js'
 import { toGameweekRows, gameweekToAdviseOn } from '../ingest/gameweeks.js'
 import type { WorldCall, WorldParts } from './assemble.js'
-import { latestRead } from './reads.js'
+import { currentProjectionReads, latestRead } from './reads.js'
 
 type Row = Record<string, unknown>
 
@@ -171,6 +171,10 @@ export async function loadWorldParts(
       readId ? stateQuery.eq('feed_read_id', readId) : stateQuery,
     ])
 
+  // After the rows, so an ingest starting in between cannot stamp them with an
+  // id this has not seen.
+  const projectionReads = await currentProjectionReads()
+
   return {
     gameweek,
     snapshot: {
@@ -215,6 +219,7 @@ export async function loadWorldParts(
       projectedPoints: Number(p['projected_points']),
       feedReadId: p['feed_read_id'] as string,
     })),
+    projectionReads,
     states: (stateRows ?? []).map((s: Row) => ({
       feedReadId: s['feed_read_id'] as string,
       playerId: s['player_id'] as number,

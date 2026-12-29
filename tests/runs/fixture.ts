@@ -84,5 +84,6 @@ export function gw4Week() {
     squadSource: 'deadline' as const,
     plan: { squad, pool, bankTenths: 10, freeTransfers: 1 },
     cards,
+    projectionsMissing: false,
   }
 }

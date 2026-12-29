@@ -16,4 +16,6 @@
 }
 
 .frozenAge { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6d1f; }
+/* A strip of one paragraph: the padding is the spacing, and the pitch needs the height. */
+.only { margin: 0; }
 .frozenRisk { color: var(--ink); }

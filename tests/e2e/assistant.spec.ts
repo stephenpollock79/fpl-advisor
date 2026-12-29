@@ -599,3 +599,20 @@ test('F6-UP-03: the projections arm says the sources disagree, not that the week
   await expect(stop).toContainText(/disagree/i)
   await expect(stop).not.toContainText('has already started')
 })
+
+test('no projections stops the week in its own words, and offers no refresh', async ({ page }) => {
+  await open(page, {}, [], {
+    gameweekStop: { reason: 'no_projections', gameweek: 5, deadline: '2026-09-18T17:30:00Z' },
+    projectionsMissing: true,
+  })
+
+  const stop = page.getByTestId('gameweek-stop')
+  await expect(stop).toBeVisible()
+  await expect(stop).toContainText('no projected points for Gameweek 5')
+  await expect(stop).not.toContainText(/disagree|already started/i)
+
+  // *Clear* means the Gaffer looked and found nothing worth changing.
+  await expect(page.getByTestId('tab-overview')).not.toContainText('Clear')
+  await expect(page.getByTestId('tab-transfer')).not.toContainText('Clear')
+  await expect(page.getByTestId('refresh')).toBeDisabled()
+})

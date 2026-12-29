@@ -34,3 +34,33 @@ test('F6-UP-02: with the feeds answering, the Squad screen carries no strip', as
   await expect(page.getByRole('tab', { name: 'Pitch' })).toBeVisible()
   await expect(page.getByTestId('frozen')).toHaveCount(0)
 })
+
+test('with no projections, the Squad screen says so and shows no figure for anyone', async ({ page }) => {
+  await openSquad(page, { projectionsMissing: true, calls: [] })
+
+  const strip = page.getByTestId('no-projections')
+  await expect(strip).toBeVisible()
+  await expect(strip).toContainText('Gameweek 4')
+
+  // The fixture's players carry real figures, so a screen that ignored the flag
+  // would print them.
+  await expect(page.getByText(/^xPts –$/)).toBeVisible()
+  await expect(page.getByText(/^Bench –$/)).toBeVisible()
+  await expect(page.getByText(/\d+\.\d\s*xPTS/i)).toHaveCount(0)
+
+  // Every card still fits: the screen never scrolls.
+  const bench = await page.getByText(/^–\s*xPTS$/i).last().boundingBox()
+  expect((bench?.y ?? 999) + (bench?.height ?? 999)).toBeLessThanOrEqual(844)
+
+  await page.getByRole('tab', { name: 'Stat' }).click()
+  const xPts = await page.locator('tbody tr td:nth-of-type(3)').allTextContents()
+  expect(xPts.length).toBe(world.players.length)
+  expect(new Set(xPts)).toEqual(new Set(['—']))
+})
+
+test('with projections, the Squad screen carries no such strip', async ({ page }) => {
+  await openSquad(page, {})
+
+  await expect(page.getByText(/^xPts \d+\.\d$/)).toBeVisible()
+  await expect(page.getByTestId('no-projections')).toHaveCount(0)
+})

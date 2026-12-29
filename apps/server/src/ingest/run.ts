@@ -51,7 +51,9 @@ export async function ingestWorld(log: (message: string) => void = console.warn)
   ])
 
   const bootstrapRead = await recordRead(db, 'fpl_bootstrap')
-  const ffiqRead = await recordRead(db, 'ffiq')
+  // Not complete until its figures are written, because the last complete read
+  // decides which rows are current (`currentProjectionReads`).
+  const ffiqRead = await recordRead(db, 'ffiq', false)
 
   const gameweeks = toGameweekRows(bootstrap)
   const next = gameweekToAdviseOn(gameweeks)
@@ -151,6 +153,9 @@ export async function ingestWorld(log: (message: string) => void = console.warn)
     feed_read_id: p.feedReadId,
   })))
 
+  const { error } = await db.from('feed_read').update({ succeeded: true }).eq('id', ffiqRead)
+  if (error) throw new Error(`could not complete ffiq read: ${error.message}`)
+
   return {
     gameweek: next.id,
     clubs: clubs.length,
@@ -164,10 +169,11 @@ export async function ingestWorld(log: (message: string) => void = console.warn)
 async function recordRead(
   db: ReturnType<typeof referenceClient>,
   source: 'fpl_bootstrap' | 'fpl_fixtures' | 'ffiq',
+  succeeded = true,
 ): Promise<string> {
   const { data, error } = await db
     .from('feed_read')
-    .insert({ source, succeeded: true })
+    .insert({ source, succeeded })
     .select('id')
     .single()
   if (error) throw new Error(`could not record ${source} read: ${error.message}`)

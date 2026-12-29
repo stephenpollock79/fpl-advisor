@@ -17,6 +17,7 @@ import { AccountSheet, type Account } from '../Account/AccountSheet'
 import { UploadSheet } from './UploadSheet'
 import { benchInOrder, formationOf, startersByPosition, totalProjected } from '../../squad/format'
 import { FrozenStrip } from '../Frozen/FrozenStrip'
+import { NoProjectionsStrip } from '../Frozen/NoProjectionsStrip'
 import { PlayerSlot } from './parts'
 import { StatTable } from './StatTable'
 import styles from './SquadScreen.module.css'
@@ -60,6 +61,7 @@ export function SquadScreen({
       />
 
       <FrozenStrip world={world} />
+      <NoProjectionsStrip world={world} />
 
       <div className={styles.modes} role="tablist">
         {(['pitch', 'stat'] as const).map((m) => (
@@ -76,7 +78,7 @@ export function SquadScreen({
         ))}
       </div>
 
-      {mode === 'pitch' ? <Pitch world={world} /> : <StatTable players={world.players} />}
+      {mode === 'pitch' ? <Pitch world={world} /> : <StatTable players={world.players} noProjections={world.projectionsMissing} />}
 
       <Attribution world={world} />
 
@@ -211,6 +213,8 @@ function Header({
 function Pitch({ world }: { world: World }) {
   const rows = startersByPosition(world.players)
   const bench = benchInOrder(world.players)
+  const total = (starters: boolean) =>
+    world.projectionsMissing ? '–' : totalProjected(world.players, { starters }).toFixed(1)
 
   return (
     <>
@@ -223,10 +227,8 @@ function Pitch({ world }: { world: World }) {
             existing and agreeing with its four players, and the label row it
             used to sit in was costing the forwards their row (STE-164). */}
         <span className={styles.totals}>
-          <span className={styles.xpts}>xPts {totalProjected(world.players, { starters: true }).toFixed(1)}</span>
-          <span className={styles.xpts}>
-            Bench {totalProjected(world.players, { starters: false }).toFixed(1)}
-          </span>
+          <span className={styles.xpts}>xPts {total(true)}</span>
+          <span className={styles.xpts}>Bench {total(false)}</span>
         </span>
 
         {/* The corner figure counting blanks and doubles (F1-UP-01, F1-UP-02). */}
@@ -240,7 +242,7 @@ function Pitch({ world }: { world: World }) {
         {(['GKP', 'DEF', 'MID', 'FWD'] as const).map((position) => (
           <div key={position} className={styles.row}>
             {rows[position].map((p) => (
-              <PlayerSlot key={p.playerId} player={p} card />
+              <PlayerSlot key={p.playerId} player={p} noProjection={world.projectionsMissing} card />
             ))}
           </div>
         ))}
@@ -255,7 +257,7 @@ function Pitch({ world }: { world: World }) {
         <div className={styles.benchRow}>
           {bench.map((p) => (
             <div key={p.playerId} className={styles.benchCard}>
-              <PlayerSlot player={p} tight card />
+              <PlayerSlot player={p} noProjection={world.projectionsMissing} tight card />
             </div>
           ))}
         </div>

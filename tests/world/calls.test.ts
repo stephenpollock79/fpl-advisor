@@ -90,6 +90,7 @@ const world = () =>
     clubs,
     fixtures,
     projections,
+    projectionReads: ['r1'],
     states: [state(557, 64), state(40, 76), state(124, 56)],
     calls: [call],
     decisions: [{ callKey: call.key, state: 'selected' }],

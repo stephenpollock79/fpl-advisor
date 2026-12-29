@@ -14,10 +14,11 @@
 import { type FplStatus, availabilityOf, sellingPriceTenths } from '@fpl/engine'
 import type { AuthenticatedUser } from '../auth/session.js'
 import type { PlanPlayer, SquadEntry } from '../calls/plan.js'
+import { gameweeksCovered } from '../gameweek/guard.js'
 import { gameweekToAdviseOn, toGameweekRows } from '../ingest/gameweeks.js'
 import { effectiveProjection } from '../ingest/projections.js'
 import { referenceClient, userClient } from '../supabase.js'
-import { everyRow, latestReadId } from '../world/reads.js'
+import { currentProjectionReads, everyRow, latestReadId } from '../world/reads.js'
 import type { CardInfo } from './generate.js'
 import type { WeekInputs } from './routes.js'
 
@@ -82,10 +83,20 @@ export async function loadWeek(user: AuthenticatedUser): Promise<WeekInputs | nu
     ),
     ...horizon.map((week) =>
       everyRow<Row>((from, to) =>
-        reference.from('projection').select('player_id, projected_points').eq('gameweek', week).range(from, to),
+        reference.from('projection').select('gameweek, player_id, projected_points, feed_read_id').eq('gameweek', week).range(from, to),
       ),
     ),
   ])
+
+  const covered = gameweeksCovered(
+    projectionsByWeek.flat().map((r) => ({
+      gameweek: r['gameweek'] as number,
+      playerId: r['player_id'] as number,
+      feedReadId: r['feed_read_id'] as string,
+    })),
+    ((squadRows ?? []) as Row[]).map((r) => r['player_id'] as number),
+    await currentProjectionReads(),
+  )
 
   const clubName = new Map(clubs.map((c) => [c['id'] as number, c['short_name'] as string]))
   const stateOf = new Map(states.map((s) => [s['player_id'] as number, s]))
@@ -205,5 +216,6 @@ export async function loadWeek(user: AuthenticatedUser): Promise<WeekInputs | nu
       freeTransfers: snapshot['free_transfers'] as number,
     },
     cards,
+    projectionsMissing: !covered.includes(gameweek),
   }
 }

@@ -31,7 +31,7 @@ type FfiqPayload = {
     /** Optional, because the code already defends against its absence and a type that
      *  disagrees with the code is worse than either. A player with no gameweek rows
      *  simply produces no projections. */
-    gws?: { gw: number; proj: number }[]
+    gws?: { gw: number; proj?: number | null }[]
   }[]
 }
 
@@ -50,6 +50,8 @@ export function toProjectionRows(payload: FfiqPayload, feedReadId: string): Proj
       // one-figure rule exists to prevent. The first is taken; the table's
       // primary key would reject the second anyway.
       if (seen.has(gw.gw)) continue
+      // A week listed with no figure is no projection. Zero is a figure.
+      if (typeof gw.proj !== 'number') continue
       seen.add(gw.gw)
 
       rows.push({

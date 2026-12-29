@@ -80,6 +80,7 @@ const harness = (overrides: Partial<RunDeps> = {}) => {
       steps: frames.filter((f) => f.event === 'step').map((f) => f.data),
       body: last?.event === 'done' ? last.data : ({} as Record<string, unknown>),
       error: last?.event === 'error' ? ((last.data['reason'] as string) ?? 'run_failed') : null,
+      message: last?.data['message'] as string | undefined,
     }
   }
 
@@ -215,6 +216,27 @@ describe('POST /api/runs', () => {
     const h = harness({ loadWeek: async () => null })
     const response = await h.post()
     expect(response.error).toBe('no_squad')
+    expect(h.events).toEqual(['prepare'])
+  })
+})
+
+describe('a week with no projections', () => {
+  it('is refused before anything is spent, and says why', async () => {
+    const asked: string[] = []
+    const spy: ModelPort = new Proxy(mockModel(), {
+      get(target, name, receiver) {
+        const value: unknown = Reflect.get(target, name, receiver)
+        if (typeof value === 'function') asked.push(String(name))
+        return value
+      },
+    })
+    const h = harness({ loadWeek: async () => ({ ...gw4Week(), projectionsMissing: true }), model: () => spy })
+    const response = await h.post()
+
+    expect(response.error).toBe('no_projections')
+    expect(response.message).toContain('Gameweek 4')
+    expect(asked).toEqual([])
+    // No run was started, so nothing is recorded and the last-run time stands.
     expect(h.events).toEqual(['prepare'])
   })
 })

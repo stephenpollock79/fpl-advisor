@@ -176,6 +176,7 @@ export function PlayerSlot({
   player,
   tight = false,
   card = false,
+  noProjection = false,
 }: {
   player: WorldPlayer
   tight?: boolean
@@ -193,6 +194,8 @@ export function PlayerSlot({
    * the card instead of through the word.
    */
   card?: boolean
+  /** Nobody has a figure this week, so the cap carries a dash and never a zero. */
+  noProjection?: boolean | undefined
 }) {
   return (
     <div className={`${styles.slot} ${tight ? styles.slotTight : ''} ${card ? styles.card : ''}`}>
@@ -201,7 +204,7 @@ export function PlayerSlot({
           {/* The cap carries the figure this product exists to produce. FPL puts
               price here; price is on the stat page and the projection is not. */}
           <div className={styles.cardTop}>
-            {player.projectedPoints.toFixed(1)} <span>xPTS</span>
+            {noProjection ? '–' : player.projectedPoints.toFixed(1)} <span>xPTS</span>
           </div>
           <div className={styles.kit}>
             <Shirt shortName={player.clubShortName} number={player.shirtNumber} />
