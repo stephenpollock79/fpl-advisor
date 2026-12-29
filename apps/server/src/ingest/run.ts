@@ -12,10 +12,11 @@
 
 import { loadEnv } from '../env.js'
 import { fetchProjections } from '../ffiq/feed.js'
-import { ensureShirtNumbers } from '../pl/shirt-numbers.js'
+import { ensureShirtNumbers, numberToKeep } from '../pl/shirt-numbers.js'
 import { fetchBootstrap, fetchFixtures } from '../fpl/feed.js'
 import { type SampleBootstrap, type SampleFixture, sampleProjections } from '../showcase/projections.js'
 import { referenceClient } from '../supabase.js'
+import { everyRow } from '../world/reads.js'
 import { reportFixtureAnomalies, toFixtureRows } from './fixtures.js'
 import { gameweekToAdviseOn, toGameweekRows } from './gameweeks.js'
 import { toClubRows, toPlayerRows, toPlayerStateRows } from './players.js'
@@ -74,6 +75,11 @@ export async function ingestWorld(log: (message: string) => void = console.warn)
   await upsert(db, 'club', clubs.map((c) => ({ id: c.id, name: c.name, short_name: c.shortName })))
 
   const players = toPlayerRows(bootstrap)
+  const onFile = new Map(
+    (await everyRow<{ id: number; club_id: number; shirt_number: number | null }>((from, to) =>
+      db.from('player').select('id, club_id, shirt_number').range(from, to),
+    )).map((r) => [r.id, { clubId: r.club_id, shirtNumber: r.shirt_number }]),
+  )
   await upsert(db, 'player', players.map((p) => ({
     id: p.id,
     club_id: p.clubId,
@@ -81,21 +87,15 @@ export async function ingestWorld(log: (message: string) => void = console.warn)
     first_name: p.firstName,
     surname: p.surname,
     shirt_name: p.shirtName,
-    shirt_number: p.shirtNumber,
+    shirt_number: p.shirtNumber ?? numberToKeep(onFile.get(p.id), p.clubId),
   })))
 
   // Shirt numbers come from a third source, and only when they are missing — see
   // pl/shirt-numbers.ts. The join is opta_code, which is in hand here and stored
   // nowhere, so this is the one place it can be done without a new column.
   await ensureShirtNumbers(
-    async () => {
-      const { count } = await db
-        .from('player')
-        .select('id', { count: 'exact', head: true })
-        .not('shirt_number', 'is', null)
-      return count ?? 0
-    },
-    bootstrap.elements.map((e) => ({ id: e.id, optaCode: e.opta_code ?? null })),
+    onFile,
+    bootstrap.elements.map((e) => ({ id: e.id, clubId: e.team, optaCode: e.opta_code ?? null })),
     async (numbers) => {
       for (const n of numbers) {
         await db.from('player').update({ shirt_number: n.shirtNumber }).eq('id', n.id)

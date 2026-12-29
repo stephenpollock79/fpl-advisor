@@ -11,7 +11,7 @@ const fetchProjections = vi.hoisted(() => vi.fn())
 
 vi.mock('../../apps/server/src/env.js', () => ({ loadEnv: () => ({ showcase: state.showcase }) }))
 vi.mock('../../apps/server/src/ffiq/feed.js', () => ({ fetchProjections }))
-vi.mock('../../apps/server/src/pl/shirt-numbers.js', () => ({ ensureShirtNumbers: async () => {} }))
+vi.mock('../../apps/server/src/pl/shirt-numbers.js', () => ({ ensureShirtNumbers: async () => {}, numberToKeep: () => null }))
 vi.mock('../../apps/server/src/fpl/feed.js', () => ({
   fetchBootstrap: async () => ({
     events: [{ id: 18, name: 'Gameweek 18', deadline_time: '2026-12-29T18:00:00Z', is_next: true, is_current: false, finished: false, data_checked: false }],
@@ -30,6 +30,7 @@ vi.mock('../../apps/server/src/fpl/feed.js', () => ({
 vi.mock('../../apps/server/src/supabase.js', () => ({
   referenceClient: () => ({
     from: (table: string) => ({
+      select: () => ({ range: async () => ({ data: [], error: null }) }),
       insert: () => ({ select: () => ({ single: async () => ({ data: { id: 'read' }, error: null }) }) }),
       update: () => ({
         eq: async () => {
