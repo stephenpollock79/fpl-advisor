@@ -15,9 +15,9 @@
  *
  * **This is not a feed and must not become one.** A shirt number changes about
  * once a season, plus transfers. `ensureShirtNumbers` fetches only when the
- * numbers are largely missing, so it runs once and then stops — no schedule
- * (CLAUDE.md forbids one), no manual step to remember, and no twenty-one extra
- * requests on every open.
+ * numbers are largely missing or somebody is new or has moved, so it runs once
+ * and then rarely — no schedule (CLAUDE.md forbids one), no manual step to
+ * remember, and no twenty-one extra requests on every open.
  *
  * It also fails soft. A shirt number is decoration on a thirty-four pixel kit
  * with the player's surname printed beneath it; if this source is unreachable the
@@ -37,22 +37,43 @@ const HEADERS = { Origin: 'https://www.premierleague.com', Accept: 'application/
 /** Below this many stored numbers, it is worth a fetch. Above it, leave well alone. */
 const ENOUGH = 400
 
-type PlayerNeedingNumber = { id: number; optaCode: string | null }
+type PlayerNeedingNumber = { id: number; clubId: number; optaCode: string | null }
+
+/** What is already stored about a player, as far as his shirt goes. */
+export type ShirtOnFile = { clubId: number; shirtNumber: number | null }
+
+/**
+ * The number to keep when FPL sends none, which is always.
+ *
+ * Saving FPL's blank wiped every number on every read, and refetching them all
+ * is what made opening the app slow (STE-202). A player who has changed club
+ * keeps nothing: his old number on a new shirt would be wrong, not missing.
+ */
+export function numberToKeep(onFile: ShirtOnFile | undefined, clubId: number): number | null {
+  return onFile?.clubId === clubId ? onFile.shirtNumber : null
+}
 
 /**
  * Fill in any missing shirt numbers, and do nothing at all if they are already
  * there.
  *
+ * It asks when the numbers are largely missing, or when somebody is new or has
+ * changed club since the last read. A player the Premier League does not list is
+ * not a reason: about a fifth never match, so that would ask every time.
+ *
  * Returns how many were written, so the caller can log a real figure rather than
  * asserting success.
  */
 export async function ensureShirtNumbers(
-  countExisting: () => Promise<number>,
+  onFile: ReadonlyMap<number, ShirtOnFile>,
   players: PlayerNeedingNumber[],
   save: (numbers: { id: number; shirtNumber: number }[]) => Promise<void>,
   log: (message: string) => void = console.warn,
 ): Promise<number> {
-  if ((await countExisting()) >= ENOUGH) return 0
+  const kept = new Map(players.map((p) => [p.id, numberToKeep(onFile.get(p.id), p.clubId)]))
+  const numbered = [...kept.values()].filter((n) => n !== null).length
+  const newHere = players.some((p) => onFile.get(p.id)?.clubId !== p.clubId)
+  if (numbered >= ENOUGH && !newHere) return 0
 
   let byOpta: Map<string, number>
   try {
@@ -68,9 +89,10 @@ export async function ensureShirtNumbers(
     return number === undefined ? [] : [{ id: p.id, shirtNumber: number }]
   })
 
-  if (found.length > 0) await save(found)
-  log(`[shirt-numbers] matched ${found.length} of ${players.length} players by opta code`)
-  return found.length
+  const changed = found.filter((f) => kept.get(f.id) !== f.shirtNumber)
+  if (changed.length > 0) await save(changed)
+  log(`[shirt-numbers] matched ${found.length} of ${players.length} players by opta code, saved ${changed.length}`)
+  return changed.length
 }
 
 /** Every club's squad, reduced to opta identifier and number. */
